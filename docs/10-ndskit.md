@@ -58,3 +58,17 @@ commit `c7bcad3`, pc-nostalgia's in `56974e0`, pc-lufiacots's in `4a694e8`
 
 `D:\Homebrew6\ndskit` fast-forwarded to `234b110` and pushed with the
 publication; pc-moon, pc-nostalgia and pc-lufiacots bumped to it.
+
+## From ndskit's issue #1
+
+A report from Linux (Mesa, radeonsi): the window black while the game ran,
+its sound and input fine, F12's picture right. Checked here before it was
+taken:
+
+| Commit | What | Here |
+|---|---|---|
+| `cf1915e` | **the window's words read with nearest filters**: the compositor's texture of the 2D engines' words (GL_RG32UI) kept the default filters, linear ones, which leave an integer texture incomplete; Mesa reads it as 0 and the window stayed black on Linux, NVIDIA's driver read it all the same | recompiled anew; the window on Mesa's llvmpipe at frames 600 and 1 200 (the opening movie): the same pixels as on NVIDIA but for one row, at the edge of a DS row; the F12 pictures equal |
+| `0be1a70` | **the README with the window on Mesa**: the four ports' windows on llvmpipe in the picture's checks | a README only: nothing to build |
+
+`D:\Homebrew6\ndskit` at `0be1a70`, pushed; pc-moon, pc-nostalgia and
+pc-lufiacots bumped to it.
